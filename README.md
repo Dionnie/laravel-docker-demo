@@ -1,58 +1,30 @@
-# Develop Laravel Project inside Docker for Beginners
+# Laravel + Docker Local Development Demo
 
-By: Mark Dionnie Bulingit
+A reproducible, containerized local development setup for **Laravel** using **Docker**, documented step-by-step for Windows and cross-platform teams.
 
-## Setup Laravel environment on Windows
+---
 
-Credits to ther Author, very comprehensive topic about dockerizing laravel.
+## Overview (For Non-Technical Reviewers)
 
-https://medium.com/@chewysalmon/laravel-docker-development-setup-an-updated-guide-72842dfe8bdf
+Setting up PHP, databases, and web servers manually on each developer's laptop often leads to *"it works on my machine"* bugs. Docker packages the exact runtime environment into containers so any developer can spin up the application consistently in minutes.
 
-## Keynotes
+---
 
-Laravel uses Composer to install dependencies, we use composer-image from dockerhub to install composer inside our project container and delete it after -pretty convenient.
+## Technical Notes & Reference
 
-```powershell
-docker run --rm -v ${pwd}:/app composer install
-```
+- Demonstrates running a Laravel application inside Docker containers on Windows (WSL2 / Docker Desktop).
+- Includes environment setup notes, container workflow commands, and configuration references.
+- Originally inspired by and credited to [this Laravel Docker guide](https://medium.com/@chewysalmon/laravel-docker-development-setup-an-updated-guide-72842dfe8bdf).
 
-Now we have Composer but only inside the container, we will start ou laravel commands with e.g
+---
 
-```powershell
-docker-compose exec app php artisan key:generate
-```
-
-## Composer dependency & PHP version error
-
-_composer detected issues in your platform: Your Composer dependencies require a PHP version ">= 8.2.0". You are running 8.0.30._
-
-Go to package.json
-
-```powershell
-   "config": {
-        "platform-check": false
-    },
-```
-
-```powershell
-docker run --rm -v ${pwd}:/app composer dump-autoload
-```
-
-## Frequently used commands
-
-Note: Make sure you're using Powershell terminal and Docker Desktop is running.
+## Quick Start
 
 ```bash
-docker-compose down ; docker run --rm -v ${pwd}:/app composer install ; docker run --rm -v ${pwd}:/app composer install ; docker-compose up
+# Clone the repository
+git clone https://github.com/Dionnie/laravel-docker-demo.git
+cd laravel-docker-demo
+
+# Build and start containers
+docker compose up -d --build
 ```
-
--   Stops and Delete containers
--   Install dependecies
--   Start and run containers
-
-# Check Files
-
--   docker-compose.yaml
--   web.dockerfile
--   app.dockerfile
--   vhost.conf
